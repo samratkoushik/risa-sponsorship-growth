@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship Command Center · RISA Growth</title>
+<link rel="stylesheet" href="/static/geist.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="/static/risa-wordmark.svg" alt="RISA">
+  <div class="title">
+    <b>Sponsorship Command Center</b>
+    <span id="eventLine">Loading…</span>
+  </div>
+  <div class="controls">
+    <label class="asof">As of
+      <input type="date" id="asOf" min="2025-01-15" max="2025-04-20">
+    </label>
+    <button class="ghost" id="asOfReset" title="Back to the day before the festival">Day before festival</button>
+    <label class="switch" title="Show demo payment records. They are not real bank receipts.">
+      <input type="checkbox" id="simToggle"><span>Simulated payments</span>
+    </label>
+  </div>
+</header>
+
+<div class="shell">
+  <main>
+    <nav class="tabs" id="tabs">
+      <button data-tab="overview" class="on">Overview</button>
+      <button data-tab="plan">Plan &amp; projection</button>
+      <button data-tab="pipeline">Pipeline</button>
+      <button data-tab="bets">Bets &amp; budget</button>
+      <button data-tab="tasks">Tasks</button>
+      <button data-tab="campaigns">Campaigns</button>
+      <button data-tab="data">Data &amp; payments</button>
+    </nav>
+    <div id="banner"></div>
+    <section id="view"></section>
+  </main>
+
+  <aside class="assistant" id="assistant">
+    <div class="ahead">
+      <div><b>AI analyst</b><span id="aiStatus"></span></div>
+      <button class="ghost small" id="newChat" title="Start a new conversation">New chat</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="suggest" id="suggest">
+      <button>Why did cold outreach sign nothing?</button>
+      <button>Which deals should I chase this week?</button>
+      <button>How much cash have we collected?</button>
+      <button>Will we hit the ₹11.3L cash target? What is evidence and what is assumption?</button>
+      <button>Which campaign should we stop, and where should that effort go?</button>
+    </div>
+    <form class="ask" id="askForm">
+      <textarea id="askInput" rows="2" placeholder="Ask about the pipeline, channels, cash or tasks…"></textarea>
+      <button type="submit" id="askBtn">Ask</button>
+    </form>
+  </aside>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
