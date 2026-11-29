@@ -579,6 +579,15 @@ async function send(text) {
 $("#askForm").addEventListener("submit", (e) => { e.preventDefault(); const t = $("#askInput").value; $("#askInput").value = ""; send(t); });
 $("#askInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#askForm").requestSubmit(); } });
 $("#suggest").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) send(b.textContent); });
+$("#aiFab").addEventListener("click", () => {
+  $("#assistant").scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => $("#askInput").focus({ preventScroll: true }), 450);
+});
+// on phones, hide the floating button while the assistant panel itself is on screen
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([e]) => { $("#aiFab").style.visibility = e.isIntersecting ? "hidden" : "visible"; }, { threshold: 0.25 })
+    .observe($("#assistant"));
+}
 $("#newChat").addEventListener("click", () => { S.session = null; localStorage.removeItem("risa_session"); loadChat(); });
 
 (async function boot() { await loadSettings(); await render(); await loadChat(); })();
