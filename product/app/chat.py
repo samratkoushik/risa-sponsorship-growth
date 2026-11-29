@@ -139,7 +139,7 @@ TOOLS = [
      "description": "The plan model (same logic as the strategy workbook): every input with base and stretch values, its "
                     "evidence label and, where the dataset shows it, the live observed value; outputs per scenario (funnel by "
                     "warm / referral / cold, average deal, signed value, expected cash by cutoff, collection fraction, gap to "
-                    "the cash target); and a sensitivity ranking of inputs by effect on cash. Pass overrides to run a what-if "
+                    "the cash target); and a sensitivity ranking of inputs by the swing in cash (workbook method: probabilities +/-10 points, others +/-20%). Pass overrides to run a what-if "
                     "without saving, e.g. {\"p_accept\": {\"base\": 0.4}}.",
      "input_schema": {"type": "object", "properties": {
          "overrides": {"type": "object", "description": "Optional {input_key: {base?: number, stretch?: number}}. Probabilities are 0-1."}},

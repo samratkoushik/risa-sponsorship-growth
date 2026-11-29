@@ -28,7 +28,7 @@ Every number is tagged with one of three labels. The same legend appears on the 
 | Label | Meaning |
 |---|---|
 | **Dataset** | Observed in `Sponsor Dataset.xlsx` after cleaning. The dataset is **synthetic** (CampusFest 2025, 12–13 Apr 2025, history 15 Jan–20 Apr 2025) and **observational**. It shows patterns, not causes, and it is not a forecast for this festival. |
-| **External, unverified** | Guidance from outside sources that we have not independently checked. It is directional only (see section 9). |
+| **External, unverified** | Guidance from outside sources that we have not independently checked. It is directional only (see section 10). |
 | **Assumption** | Our own judgement. No data behind it. |
 
 Some rows are labelled "Dataset" but still apply a haircut, which is an assumption. For example, warm conversion rates are based on observed rates but set slightly lower. The label shows where the evidence comes from, not that the number is certain.
@@ -149,11 +149,53 @@ The groups interact, so the order in which you switch them from base to stretch 
 
 About half of the gap (₹6.5L of ₹12.5L, from supply, tier mix and payment behaviour) rests on assumptions alone. That is why the base case is the operating target and the stretch is an ambition to steer by.
 
-The bridge was computed in an earlier session from the v3 workbook and reproduced the model totals exactly. The slides show it rounded to one decimal.
+The bridge was computed from the v3 workbook and reproduces the model totals exactly. The slides show it rounded to one decimal.
 
 ---
 
-## 6. Slide 2: five ranked bets
+## 6. Potential sponsors, their motivations and our selection criteria (slide 1)
+
+**Who the potential sponsors are (dataset).** The dataset's 180 brands split evenly across five industries: food and beverage (37), mobility (36), consumer products (36), media (35) and education (35), plus one personal-care brand. The decision-makers we reach are **Brand Marketing Leads** and **Partnerships Managers** (the only two contact titles in the data).
+
+**How each industry performed (dataset, as of 11 Apr 2025).**
+
+| Industry | Brands | Warm first touch | Opportunities | Signed | Signed value | Median deal |
+|---|---|---|---|---|---|---|
+| Food and beverage | 37 | 10 | 12 | 6 | ₹5.5L | ₹97.5K |
+| Mobility | 36 | 9 | 11 | 5 | ₹4.9L | ₹1.05L |
+| Consumer products | 36 | 9 | 12 | 5 | ₹4.5L | ₹90K |
+| Media | 35 | 8 | 10 | 4 | ₹2.85L | ₹77.5K |
+| Education | 35 | 7 | 11 | 3 | ₹2.65L | ₹90K |
+| Personal care | 1 | 1 | 2 | 1 | ₹2.0L | ₹2.0L |
+
+Signed value here includes the 4 in-kind deals, so it sums to ₹22.4L rather than the ₹20.0L of cash deals.
+
+**What this tells us.** Industry separates winners from losers only weakly (3 to 6 signed deals each). The **route in** separates them strongly: warm-origin opportunities signed 24 of 25, cold-origin 0 of 33, in every industry. That shapes the criteria below. It is an association in synthetic, observational data, not proof of cause.
+
+**Why brands sponsor a college festival (external guidance plus our judgement; not in the dataset).**
+
+| Motivation | What the brand wants | What we offer |
+|---|---|---|
+| Reach and trial among 18–24-year-olds | Sampling, first purchase, app installs | Stalls, sampling slots, QR offers |
+| Brand affinity and visibility | Being seen at a youth event | Stage branding, social posts, creator content |
+| Lead generation and recruitment (education, mobility) | Sign-ups and campus hiring | Registration desks, data-consented lead capture |
+| Content | Assets for their own channels | Creator coverage and a post-event report |
+
+The post-event report matters for cash too. Some brands prefer to pay part of the fee after it, so the balance being paid before the festival is modelled as its own probability.
+
+**Selection criteria, in priority order (our framework, grounded in the dataset where possible).**
+1. **A warm route in:** an introduction, an inbound form, a creator referral, or a past sponsor. This is the strongest observed predictor (24 of 25 vs 0 of 33).
+2. **A reachable decision-maker:** a Brand Marketing Lead or Partnerships Manager. A reply alone is not qualification.
+3. **Category fit with a student audience:** food and beverage, mobility, consumer products, media and education all converted. Prefer categories where sampling or sign-ups give the brand a measurable result.
+4. **Budget fit:** able to take a core tier (about ₹90K, close to the observed median signed deal of ₹95K for cash deals) or above.
+5. **Payment readiness:** willing to pay a 50% deposit at signing and the balance 14 days before the festival. This protects the cash target, not just signed value.
+6. **No category conflict:** one anchor per category at most, priced net of the exclusivity revenue it displaces.
+
+Cold brands are not excluded. They enter only through the capped 40-brand test, with a stop rule (bet 5).
+
+---
+
+## 7. Slide 2: five ranked bets
 
 **Ranking rule (our judgement).** Score = cash at stake × evidence weight, where dataset = 1.0, external = 0.5 and assumption = 0.25. Ties would go to the bet that produces cash sooner.
 
@@ -177,9 +219,9 @@ The bridge was computed in an earlier session from the v3 workbook and reproduce
 | 4 | Low | ₹0 incremental; uses shared tooling | Continuous | Weekly duplicate-outreach check | Duplicate touches: 0 |
 | 5 | Medium, capped | ₹0 | Weeks 2–3 | Week 2–3 checkpoint | 2+ proposals from 40, else stop |
 
-The effort labels are new in this version. The earlier deck had no effort column, so they are our estimates.
+Effort labels are our estimates.
 
-**Budget reconciliation.** The earlier deck said "all five bets cost ₹0 in cash" and also showed about ₹11.3K of shared tooling. Both are true, at different levels:
+**Budget.** The bets cost ₹0 in incremental cash, and the team needs about ₹11.3K of shared tooling. Both are true, at different levels:
 
 | Item | Amount | Status |
 |---|---|---|
@@ -188,6 +230,19 @@ The effort labels are new in this version. The earlier deck had no effort column
 | **All-in spend** | **about ₹11.3K** | About 1% of base cash |
 
 The assignment gives no budget figure, only "limited time, budget, and resources", so this budget is our proposal.
+
+
+**Dependencies, overlap and the biggest risk per bet (slide 2 and slide 3 ask for these).**
+
+| # | Depends on | Overlaps with | Biggest risk | Early warning |
+|---|---|---|---|---|
+| 1 Rescue stalled warm brands | Bet 2's standard offer being ready in week 1 | Bet 4 (same warm pool); count each brand once | The 12 brands stalled for a reason we cannot see (fit, budget, timing) | Meeting-to-proposal under 55% after the first offers |
+| 2 Standard tiers and milestone terms | None; it is the base for 1, 3 and 5 | All bets use its offer and terms | Sponsors refuse a deposit or a pre-festival balance and want to pay after the event | Deposit within 7 days under 70%; balance acceptance under 60% |
+| 3 Referral ask at signing | Signed sponsors from bets 1 and 2 (no signings, no asks) | Bet 4 (both create warm supply); de-duplicate introductions | Sponsors are unwilling to introduce peers; the 30% rate is external and unverified | Introductions per ask under 15% after 10 asks |
+| 4 Keep warm supply flowing | Shared tooling (form, email) | Bets 1 and 3; the dataset showed 5 brands touched by both warm and cold outreach | Duplicate or mistimed outreach damages warm relationships | Any duplicate touch in the weekly check |
+| 5 Capped cold test | Bet 2's offer; the effort cap | None by design; cold brands are kept out of the warm lists | Effort leaks from warm work into a channel that signed 0 of 33 | Fewer than 2 proposals from 40 brands at the week 2–3 checkpoint, which triggers stop |
+
+**How the ranking handles these.** Bet 2 ranks second on score but goes live first, because bets 1, 3 and 5 depend on its offer. Bets 3 and 4 overlap on warm supply, so their cash at stake is split in the bridge rather than double counted. Bet 5 is capped, so its downside is bounded effort, not cash.
 
 **Rejected levers**
 
@@ -202,23 +257,23 @@ The assignment gives no budget figure, only "limited time, budget, and resources
 
 ---
 
-## 7. Slide 3: signals, thresholds and decisions
+## 8. Slide 3: signals, thresholds and decisions
 
 All thresholds are **our proposals**, set from the dataset where it has evidence.
 
-On the slide, the seven signals sit in three groups. Each signal is a three-part decision bar, read left to right as stop (red), change (amber) and scale (green). Grey dashed parts mark rules that do not exist yet.
+On the slide, the seven signals sit in four groups. Each signal has a Scale (green), Change (amber) and Stop (red) threshold. Grey dashed cells mark rules that are deliberately not set yet.
 
 | Group | Signal | Basis | Scale | Change | Stop |
 |---|---|---|---|---|---|
-| Funnel | Meeting-to-proposal rate | Ranks 3rd in the points-mode sensitivity | 70% or more | 55–70%: fix the offer | Under 55%: rebuild the pitch |
-| Funnel | Days in negotiation | Warm deals closed in under 14 days | Under 14 days | 14–21 days: escalate | Over 21 days: move to nurture |
-| Cash | Deposit paid within 7 days | Ranks 6th in the sensitivity | 85% or more | 70–85%: personal follow-up | Under 70%: full payment at signing |
-| Cash | Balance accepted before the festival | Our assumption (60%) | 60% or more | Under 60%: late signers pay in full | *No stop rule set* |
-| Cash | Cash vs path to ₹11.3L | The target itself; needs payment records | On or above the path | 10%+ behind: review the bets | *No stop rule; escalate to a plan review* |
-| Experiments | Cold test at week 3 | Cold signed 0 of 33 | 2+ proposals from 40 | Review at the checkpoint (week 2–3) | 0–1 proposals: stop the test |
-| Experiments | Referral introductions per ask | External benchmark, unverified | 30% or more | 15–30%: new ask script | Under 15% after 10 asks: stop |
+| Pipeline conversion | Meeting-to-proposal rate | Ranks 3rd in the points-mode sensitivity | 70% or more | 55–70%: fix the offer | Under 55%: rebuild the pitch |
+| Velocity and channel tests | Days in negotiation | Warm deals closed in under 14 days | Under 14 days | 14–21 days: escalate | Over 21 days: move to nurture |
+| Cash collection | Deposit paid within 7 days | Ranks 6th in the sensitivity | 85% or more | 70–85%: personal follow-up | Under 70%: full payment at signing |
+| Cash collection | Balance accepted before the festival | Our assumption (60%) | 60% or more | Under 60%: late signers pay in full | *No stop rule set* |
+| Target pace | Cash vs path to ₹11.3L | The target itself; needs payment records | On or above the path | 10%+ behind: review the bets | *No stop rule; escalate to a plan review* |
+| Velocity and channel tests | Cold test at week 3 | Cold signed 0 of 33 | 2+ proposals from 40 | Review at the checkpoint (week 2–3) | 0–1 proposals: stop the test |
+| Velocity and channel tests | Referral introductions per ask | External benchmark, unverified | 30% or more | 15–30%: new ask script | Under 15% after 10 asks: stop |
 
-The Cash group's header carries the honesty rule: actual cash is reported as "unknown" when payment records are absent and is never inferred from signed value.
+The slide's honesty rule box states: actual cash is reported as "unknown" when payment records are absent and is never inferred from signed value.
 
 **Gaps, flagged rather than filled**
 1. **Cold test, change band.** There is no numeric amber band. The rule is a review at the week 2–3 checkpoint, which is deliberate because the test is binary at the checkpoint.
@@ -240,7 +295,7 @@ Balance acceptance ranks 8th and pl ranks last. Relative mode (±20%) ranks the 
 
 ---
 
-## 8. Design notes
+## 9. Design notes
 
 - **Typography and colour:** Geist (SIL Open Font License) with dark ink (#0B1324), off-white and RISA Blue Ribbon (#0055FF). Green, amber and red are used only for scale, change and stop status. The product UI uses the same system.
 - **Imagery:** the only photo is the author's headshot.
@@ -252,7 +307,7 @@ Balance acceptance ranks 8th and pl ranks last. Relative mode (±20%) ranks the 
 
 ---
 
-## 9. External sources (all unverified)
+## 10. External sources (all unverified)
 
 These were found through web search and have **not** been opened or checked page by page. They are directional only and mostly cover B2B or non-campus contexts.
 
@@ -269,7 +324,7 @@ These were found through web search and have **not** been opened or checked page
 
 ---
 
-## 10. Setup and how to verify
+## 11. Setup and how to verify
 
 - **Product:** see [product/README.md](product/README.md).
   - **Run locally:** `cd product && ./run.sh` (Python 3.10+), then open http://localhost:8000.
@@ -281,7 +336,7 @@ These were found through web search and have **not** been opened or checked page
 
 ---
 
-## 11. Tools used, and what was reused, modified and verified
+## 12. Tools used, and what was reused, modified and verified
 
 | Tool and plan | Used for |
 |---|---|
@@ -292,7 +347,7 @@ These were found through web search and have **not** been opened or checked page
 | Supabase (**free plan**) | A saved copy of the app's database, so edits survive restarts of the free host |
 | Render (**free plan**) | Public hosting of the product |
 | GitHub (**free**) | Code and README |
-| Tavily / Firecrawl web search | Finding the external sources in section 9 (not verified page by page) |
+| Tavily / Firecrawl web search | Finding the external sources in section 10 (not verified page by page) |
 | Geist font (SIL Open Font License); RISA wordmark from the RISA logo kit | Visual identity |
 
 - **Reused:** the open-source libraries above, used as published; the Geist font; the RISA wordmark.
@@ -302,17 +357,17 @@ These were found through web search and have **not** been opened or checked page
   - The workbook was evaluated independently.
   - The product's figures were checked against the workbook.
   - Every chatbot demo question was run live on the free Gemini tier; the results are in product/README.
-- **Not verified:** the external web sources and the tooling price (section 9).
+- **Not verified:** the external web sources and the tooling price (section 10).
 
 ---
 
-## 11. Limitations and open issues
+## 13. Limitations and open issues
 
 - **No payment data.** Every collection probability is an assumption, and actual cash is unknown.
 - **Synthetic, observational dataset.** Channel results are correlations, not causes. A real festival's mix of brands, sizes and timing will differ.
 - **Small samples:** 25 warm and 33 cold opportunities. Rates are haircut, but uncertainty remains wide.
 - **Range-based sensitivity not done.** Balance acceptance probably varies more than ±10 points, so a range-based sensitivity is a possible refinement.
-- **External sources and the tooling price are unverified** (section 9).
+- **External sources and the tooling price are unverified** (section 10).
 - **Effort labels and thresholds** are our judgement.
 - **Weekly cash path** for the target-pace signal is not built yet; the product shows cash vs target and the projection instead.
 - **Product limitations** (free AI and hosting tiers, no logins, cash unknown without payment records) are listed in product/README.md.

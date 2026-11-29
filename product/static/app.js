@@ -245,10 +245,10 @@ async function renderPlan(v) {
         <td>${esc(i.label)}${i.edited ? ' <span class="tag">edited</span>' : ""}</td><td>${evBadge(i.evidence)}</td><td class="num">${i.observed != null ? unitFmt(i.unit, i.observed) : "—"}</td>
         <td class="num"><input class="num" data-side="base" value="${i.base}"></td><td class="num"><input class="num" data-side="stretch" value="${i.stretch}"></td></tr>`).join("")).join("")}
       </tbody></table></div></div>
-    <div class="card"><h2>Which inputs move cash most</h2><p class="sub">Change in base expected cash when one input rises (+10 points for probabilities, +10% for counts and prices). Validate the top ones first.</p>
+    <div class="card"><h2>Which inputs move cash most</h2><p class="sub">Swing in base expected cash when one input moves down and up (±10 points for probabilities, ±20% for counts, supply and deal size), the workbook's method. Validate the top ones first.</p>
       <div class="sens">${p.sensitivity.map((x) => `<div>${esc(x.label)} ${evBadge(x.evidence)}</div>
-        <div><div class="b ${x.cash_change_inr < 0 ? "neg" : ""}" style="width:${Math.abs(x.cash_change_inr) / maxS * 100}%" data-tip="${esc(x.step)}: ${inr(x.cash_change_inr)}"></div></div>
-        <div class="num" style="text-align:right">${x.cash_change_inr >= 0 ? "+" : "−"}${inr(Math.abs(x.cash_change_inr))}</div>`).join("")}</div>
+        <div><div class="b ${x.cash_change_inr < 0 ? "neg" : ""}" style="width:${Math.abs(x.cash_change_inr) / maxS * 100}%" data-tip="${esc(x.step)}: ${inr(x.cash_low_inr)} to ${inr(x.cash_high_inr)}"></div></div>
+        <div class="num" style="text-align:right">#${x.rank} · ${inr(x.swing_inr)}</div>`).join("")}</div>
       <h2 style="margin-top:16px">Dataset targets</h2><p class="sub">Editing adds a new target version effective at the current as-of moment, so earlier views keep their targets.</p>
       <form class="filters" id="tgtForm"><label class="muted">Qualified brands goal <input class="num" name="qualified_goal"></label>
         <label class="muted">Confirmed deals goal <input class="num" name="confirmed_goal"></label><button>Save targets</button></form>

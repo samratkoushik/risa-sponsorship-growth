@@ -163,7 +163,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tva .t { font-size: 12px; color: var(--muted); }
 .tva .bar i.proj { background: var(--series-2); opacity: .55; }
 input.num { width: 86px; padding: 3px 6px; text-align: right; }
-.sens { display: grid; grid-template-columns: 210px 1fr 70px; gap: 6px 10px; align-items: center; font-size: 12.5px; }
+.sens { display: grid; grid-template-columns: 210px 1fr 96px; gap: 6px 10px; align-items: center; font-size: 12.5px; }
 .sens .b { height: 10px; border-radius: 0 4px 4px 0; background: var(--series-1); }
 .sens .b.neg { background: var(--series-2); }
 details.add { margin-bottom: 10px; }

@@ -207,20 +207,44 @@ def plan(as_of=None):
                              "plan": "A target we set"}}
 
 
-def sensitivity(inp, ev, side="base"):
-    """Change in expected cash when each input moves up: +10 points for probabilities, +10% otherwise."""
-    base_cash = run_model(inp, ev, side)["expected_cash_inr"]
+# Same method as the workbook's Sensitivity sheet ('points' mode): probabilities move +/-10 percentage points
+# (kept within 0-100%), everything else +/-20%; the swing (cash at high minus cash at low) ranks the inputs.
+SENS_ITEMS = [  # (key or "deal_size", label, is_probability)
+    ("supply_factor", "Warm supply transferability factor", False), ("w_b2c", "Warm: brand to conversation", True),
+    ("w_c2p", "Warm: conversation to proposal (meeting to proposal)", True), ("w_p2s", "Warm: proposal to signed", True),
+    ("asks", "Introductions asked per sponsor", False), ("intro_success", "Intro success rate", True),
+    ("second_degree", "Second-degree factor", True), ("cold_brands", "Cold brands approached", False),
+    ("c_p2s", "Cold: proposal to signed", True), ("deal_size", "Average deal size (all tier prices)", False),
+    ("deposit_share", "Deposit share of fee", True), ("p_deposit", "P(deposit paid on time)", True),
+    ("p_accept", "P(balance accepted before the cutoff)", True), ("p_balance", "P(balance paid on time)", True),
+    ("p_late", "P(very-late signer pays in full at signing)", True),
+]
+PRICE_KEYS = ("price_entry", "price_core", "price_premium")
+
+
+def sensitivity(inp, ev, side="base", points=0.10, relative=0.20):
+    """Rank inputs by the swing in expected cash between a low and a high value (workbook 'points' mode)."""
+    def cash_with(key, factor_or_value, is_prob, direction):
+        t = {kk: dict(vv) for kk, vv in inp.items()}
+        if key == "deal_size":
+            for pk in PRICE_KEYS:
+                t[pk][side] = t[pk][side] * (1 + direction * relative)
+        elif is_prob:
+            t[key][side] = min(1.0, max(0.0, t[key][side] + direction * points))
+        else:
+            t[key][side] = t[key][side] * (1 + direction * relative)
+        return run_model(t, ev, side)["expected_cash_inr"]
     out = []
-    for k, (label, unit, *_rest) in DEFAULT_INPUTS.items():
-        if unit in ("days",) or k.startswith("cash_target") or k.startswith("mix_"):
-            continue
-        tweaked = {kk: dict(vv) for kk, vv in inp.items()}
-        cur = tweaked[k][side]
-        tweaked[k][side] = min(1.0, cur + 0.10) if unit == "pct" else cur * 1.10
-        delta = run_model(tweaked, ev, side)["expected_cash_inr"] - base_cash
-        out.append({"key": k, "label": label, "evidence": DEFAULT_INPUTS[k][4],
-                    "step": "+10 points" if unit == "pct" else "+10%", "cash_change_inr": round(delta)})
-    return sorted(out, key=lambda x: -abs(x["cash_change_inr"]))
+    for key, label, is_prob in SENS_ITEMS:
+        lo, hi = cash_with(key, None, is_prob, -1), cash_with(key, None, is_prob, +1)
+        ev_label = "assumption" if key == "deal_size" else DEFAULT_INPUTS[key][4]
+        out.append({"key": key, "label": label, "evidence": ev_label,
+                    "step": "+/-10 points" if is_prob else "+/-20%", "cash_low_inr": round(lo), "cash_high_inr": round(hi),
+                    "cash_change_inr": round(hi - lo), "swing_inr": round(abs(hi - lo))})
+    out.sort(key=lambda x: -x["swing_inr"])
+    for i, x in enumerate(out, 1):
+        x["rank"] = i
+    return out
 
 
 # --------------------------------------------------------------------------- in-season projection
