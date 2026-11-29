@@ -479,7 +479,8 @@ async function renderData(v) {
       ${Object.entries(tables).map(([t, r]) => `<tr><td>${t}</td><td class="num">${r.raw_rows}</td><td class="num">${r.kept}</td><td class="num">${r.duplicate_ids_removed || ""}</td></tr>`).join("")}</tbody></table>
       <div class="filters" style="margin-top:12px">
         <input type="file" id="xlsx" accept=".xlsx"><button id="upload">Upload changed dataset</button>
-        <button class="ghost" id="reset">Reset to original data</button></div>
+        <button class="ghost" id="reset">Reset to original data</button>
+        <button class="danger" id="fullReset" title="Back to how a first-time visitor should see the app">Full reset (clean slate)</button></div>
       <p class="sub">An upload must keep the same sheet and column names. Analytics and the AI analyst read the new data immediately.</p></div>
     <div class="card"><h2>Payments</h2><p class="sub">The source dataset has <b>no payment records</b>, so real cash collected is unknown until payments are recorded here. Simulated rows exist only for demonstration and are always labelled.</p>
       <form class="form" id="payForm" style="grid-template-columns:1fr 1fr 1fr 1fr">
@@ -502,6 +503,14 @@ async function renderData(v) {
     if (!confirm("Re-import the original sponsor dataset? Tasks, bets and payments are kept.")) return;
     const clear = confirm("Also remove the opportunity edits made in this app? (OK = remove them, Cancel = keep them)");
     await api("/api/dataset/reset", { method: "POST", body: { clear_app_edits: clear } }); toast("Original data restored"); renderData(v);
+  });
+  $("#fullReset").addEventListener("click", async () => {
+    if (!confirm("Full reset: restore the original dataset and remove EVERYTHING added in the app (tasks, new campaigns, deals, outreach, payments, edited targets and plan inputs, settings, chats and the activity log). This cannot be undone. Continue?")) return;
+    try {
+      await api("/api/dataset/reset", { method: "POST", body: { full: true } });
+      S.session = null; localStorage.removeItem("risa_session");
+      await loadSettings(); banner(); await loadChat(); toast("Clean slate restored"); renderData(v);
+    } catch (err) { toast(err.message, true); }
   });
   $("#simGen").addEventListener("click", async () => { const r = await api("/api/payments/simulate", { method: "POST", body: {} }); await loadSettings(); banner(); toast(`Generated simulated payments for ${r.generated} deals`); renderData(v); });
   $("#simClear").addEventListener("click", async () => { await api("/api/payments/simulate", { method: "POST", body: { clear: true } }); await loadSettings(); banner(); toast("Simulated payments cleared"); renderData(v); });
