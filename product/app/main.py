@@ -8,6 +8,7 @@ import uuid
 from fastapi import Body, FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
 from . import db
 
@@ -35,15 +36,19 @@ db.init()
 
 @app.middleware("http")
 async def save_after_changes(request, call_next):
+    writes = request.method in ("POST", "PATCH", "DELETE")
+    if writes:
+        # pick up edits another instance saved (e.g. during a redeploy) before changing anything here
+        await run_in_threadpool(storage.refresh_if_stale)
     response = await call_next(request)
-    if request.method in ("POST", "PATCH", "DELETE") and response.status_code < 400:
+    if writes and response.status_code < 400:
         storage.schedule_backup()
     return response
 
 
 @app.on_event("shutdown")
 def _final_backup():
-    storage.backup_now()
+    storage.backup_now(only_if_dirty=True)   # a copy with no unsaved edits must not overwrite newer saved data
 
 TASK_FIELDS = ("title", "detail", "status", "priority", "owner", "due_date", "bet_id", "brand_id", "opp_id")
 BET_FIELDS = ("name", "description", "status", "owner", "budget_inr", "spent_inr", "start_week", "end_week", "kpi",

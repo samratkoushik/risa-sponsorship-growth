@@ -5,6 +5,7 @@ SUPABASE_SECRET_KEY set, the app downloads its database on start-up and uploads 
 a few seconds after every change, so edits survive restarts. Without them it simply runs locally.
 """
 import datetime as dt
+import hashlib
 import os
 import sqlite3
 import tempfile
@@ -44,11 +45,11 @@ def _now():
     return dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 
-def restore():
-    """Download the saved database if there is no local one. Returns True if a copy was restored."""
-    if not configured() or os.path.exists(db.DB_PATH):
-        return False
-    os.makedirs(db.DATA_DIR, exist_ok=True)
+_sync = {"remote_hash": None, "dirty": False, "gen": 0}
+
+
+def _download():
+    """Return the saved database bytes, or None if there is none (or it cannot be read)."""
     last = None
     for path in (f"/storage/v1/object/authenticated/{BUCKET}/{OBJECT}", f"/storage/v1/object/{BUCKET}/{OBJECT}"):
         try:
@@ -57,22 +58,55 @@ def restore():
             last = f"download failed: {type(e).__name__}"
             continue
         if r.status_code == 200 and r.content[:16].startswith(b"SQLite format 3"):
-            with open(db.DB_PATH, "wb") as f:
-                f.write(r.content)
-            _status.update(last_restore=_now(), last_error=None)
-            return True
+            return r.content
         last = f"download returned HTTP {r.status_code}"
-        if r.status_code in (400, 404):  # nothing saved yet (first run) or wrong path; try the other form
-            continue
     _status["last_error"] = None if last and ("404" in last or "400" in last) else last
-    return False
+    return None
 
 
-def backup_now():
+def _install(data):
+    """Replace the local database with downloaded bytes (atomic rename; requests open fresh connections)."""
+    os.makedirs(db.DATA_DIR, exist_ok=True)
+    tmp = db.DB_PATH + ".incoming"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, db.DB_PATH)
+    _sync["remote_hash"] = hashlib.sha256(data).hexdigest()
+    _status.update(last_restore=_now(), last_error=None)
+
+
+def restore():
+    """At start-up: download the saved database if there is no local one. Returns True if restored."""
+    if not configured() or os.path.exists(db.DB_PATH):
+        return False
+    data = _download()
+    if data is None:
+        return False
+    _install(data)
+    return True
+
+
+def refresh_if_stale():
+    """Before a change: if this copy has no unsaved edits and the saved copy is newer (for example another
+    instance saved during a redeploy overlap), load the saved copy first so its edits are not overwritten."""
+    if not configured() or _sync["dirty"] or _sync["remote_hash"] is None:
+        return False
+    with _lock:
+        data = _download()
+        if data is None or hashlib.sha256(data).hexdigest() == _sync["remote_hash"]:
+            return False
+        _install(data)
+        return True
+
+
+def backup_now(only_if_dirty=False):
     """Upload a consistent snapshot of the database (SQLite online backup, then one POST with upsert)."""
     if not configured() or not os.path.exists(db.DB_PATH):
         return False
+    if only_if_dirty and not _sync["dirty"]:
+        return False                      # nothing new here: never overwrite a newer saved copy with stale data
     with _lock:
+        gen = _sync["gen"]
         tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         tmp.close()
         try:
@@ -90,6 +124,9 @@ def backup_now():
             if r.status_code >= 300:
                 _status["last_error"] = f"upload returned HTTP {r.status_code}: {r.text[:200]}"
                 return False
+            _sync["remote_hash"] = hashlib.sha256(data).hexdigest()
+            if _sync["gen"] == gen:      # no edit arrived while uploading
+                _sync["dirty"] = False
             _status.update(last_backup=_now(), last_error=None)
             return True
         except (httpx.HTTPError, sqlite3.Error, OSError) as e:
@@ -104,6 +141,8 @@ def schedule_backup():
     global _timer
     if not configured():
         return
+    _sync["dirty"] = True
+    _sync["gen"] += 1
     if _timer is not None:
         _timer.cancel()
     _timer = threading.Timer(DELAY_SECONDS, backup_now)
