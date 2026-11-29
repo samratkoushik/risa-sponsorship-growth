@@ -31,7 +31,7 @@ The first run creates `.venv`, installs `requirements.txt`, and imports `data/sp
 | **Bets & budget** | Five ranked bets with editable status, owner, budget and spend. The shared tooling budget (~₹11.3K) is a separate line. Each bet has a live KPI from the data and task progress. | Budget means incremental spend. Cash at stake (from the deck's bridge) is shown separately and is not spend. |
 | **Tasks** | Board with To do / Doing / Done. Create, move, rename and delete tasks, each linked to a bet, brand or opportunity. | Tasks proposed by the AI appear only after you click **Add to tasks**, and are tagged "AI · confirmed". |
 | **Campaigns** | **Create campaigns** (for example the capped cold test or the referral ask) and edit status, owner, budget, spend and signed-deal target. Each campaign shows its funnel, cost per signed deal, biggest drop-off stage and a **health flag** (scale / change / stop / no data) with its reason. | Each brand is counted once, by its first touch. Campaign association is labelled observational. The dataset has no campaign budgets, so cost figures appear once spend is entered. Rows created in the app survive a dataset re-import. |
-| **Data & payments** | Upload a changed `.xlsx`, reset to the original, record real payments, generate or clear **simulated** payments, and read the activity log. | Duplicate source rows are removed on import (3 interaction rows, 2 history rows and 1 qualification row in the original). A bad workbook is rejected with the missing sheet or column named. Simulated payments are labelled SIMULATED everywhere, with a banner. |
+| **Data & payments** | Upload a changed `.xlsx`, reset to the original, run a **Full reset** (clean slate: removes everything added in the app), record real payments, generate or clear **simulated** payments, and read the activity log. | Duplicate source rows are removed on import (3 interaction rows, 2 history rows and 1 qualification row in the original). A bad workbook is rejected with the missing sheet or column named. Simulated payments are labelled SIMULATED everywhere, with a banner. |
 
 ## The AI analyst
 
@@ -141,6 +141,6 @@ Earlier, the tool loop, history storage and task confirmation were also tested w
 - **Referral rate:** asks are not recorded, so "intros per ask" shows no data.
 - **Campaign budgets:** the dataset has no campaign spend, so cost per signed deal shows only after spend is entered in the app.
 - **Projection:** deals still open are discounted by the plan's conversion inputs. The cold rate of 3% is an assumption, because the dataset has 0 cold wins.
-- **No logins:** the app has a single shared workspace with no accounts. Anyone with the URL can edit.
+- **No logins:** the app has a single shared workspace with no accounts. Anyone with the URL can edit. Every change is in the activity log, and **Full reset** on the Data & payments tab restores the original state in one click.
 - **Free AI tier:** rate limits apply, and the free model may be a weaker analyst than a paid model.
 - **Free hosting:** sleeps when idle (about a minute to wake up). A free Supabase project pauses after a week without activity, so open the app at least weekly until review.
