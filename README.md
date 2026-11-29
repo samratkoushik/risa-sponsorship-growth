@@ -1,5 +1,17 @@
 # RISA Labs Growth APM assignment: Challenge B, sponsorship cash
 
+[![Open the live app](https://img.shields.io/badge/Open_the_live_app-0055FF?style=for-the-badge)](https://risa-sponsorship-command-center.onrender.com)
+[![Chat with the AI analyst](https://img.shields.io/badge/Chat_with_the_AI_analyst-0B1324?style=for-the-badge)](https://risa-sponsorship-command-center.onrender.com/#chat)
+[![Read the 3-slide deck](https://img.shields.io/badge/Read_the_3--slide_deck-4A5468?style=for-the-badge)](deck/Samrat_Koushik_Shaw_RISA_Growth_APM_Slides.pdf)
+
+**Live app:** https://risa-sponsorship-command-center.onrender.com (dashboard, campaign and task manager, AI analyst). It works on phones too. It runs on free hosting, so **the first visit can take about a minute** while it wakes up.
+
+**Try it in 2 minutes.** Open the chat link and ask:
+1. "Why are we behind on confirmed deals, and which campaign should we stop?"
+2. "Will we hit the ₹11.3L cash target? What is evidence and what is assumption?"
+3. "What is our deposit on-time rate?" It should say the data cannot answer, because there are no payment records.
+4. "Make a task to chase our longest-stuck negotiation." A task card appears, and nothing is created until you click **Add to tasks**.
+
 **Author:** Samrat Koushik Shaw (Dual Degree), IIT Kharagpur. Applying for Associate Product Manager, Growth.
 
 **Challenge:** B, sponsorship growth. The goal is to maximise sponsorship **cash collected before the festival**, for a major college festival in a Tier 1 Indian city. The city is left generic on purpose. Any Tier 1 city offers dense brand and media decision-makers, a large student base and easy in-person access, and nothing in the model depends on which city it is.
