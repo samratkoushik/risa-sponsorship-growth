@@ -590,4 +590,11 @@ if ("IntersectionObserver" in window) {
 }
 $("#newChat").addEventListener("click", () => { S.session = null; localStorage.removeItem("risa_session"); loadChat(); });
 
-(async function boot() { await loadSettings(); await render(); await loadChat(); })();
+(async function boot() {
+  await loadSettings(); await render(); await loadChat();
+  // links ending in #chat (for example from the GitHub README) open straight on the AI analyst
+  if (location.hash === "#chat") {
+    $("#assistant").scrollIntoView({ block: "start" });
+    $("#askInput").focus({ preventScroll: true });
+  }
+})();
