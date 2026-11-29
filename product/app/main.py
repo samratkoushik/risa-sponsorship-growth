@@ -353,6 +353,8 @@ async def upload_dataset(file: UploadFile = File(...)):
 
 @app.post("/api/dataset/reset")
 def reset_dataset(body: dict = Body(default={})):
+    if body.get("full"):
+        return db.full_reset()
     if body.get("clear_app_edits"):
         with db.tx() as con:
             con.execute("DELETE FROM opp_history WHERE source='app'")

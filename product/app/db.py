@@ -240,5 +240,26 @@ def init(force_reimport=False):
         import_workbook(ORIGINAL_XLSX)
 
 
+def full_reset():
+    """Clean slate: the original dataset and the five seeded bets, with nothing added in the app
+    (tasks, campaigns, deals, outreach, payments, targets, plan inputs, settings, chats, activity)."""
+    with tx() as con:
+        con.executescript(SCHEMA)
+        for t in ("tasks", "proposals", "payments", "campaign_meta", "plan_inputs", "settings", "chat_sessions",
+                  "activity", "bets"):
+            con.execute(f"DELETE FROM {t}")
+        con.execute("DELETE FROM opp_history WHERE source='app'")
+        for t in sorted(APP_EXTENDABLE):
+            con.execute(f"DELETE FROM {t} WHERE source='app'")
+        con.execute("DELETE FROM sqlite_sequence WHERE name IN ('tasks', 'payments', 'activity')")  # ids restart at 1
+        con.executemany("INSERT INTO bets (bet_id, rank, name, description, status, owner, budget_inr, spent_inr, start_week,"
+                        " end_week, kpi, kpi_target, cash_at_stake_inr, test, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        [b + (now_str(),) for b in SEED_BETS])
+    report = import_workbook(ORIGINAL_XLSX)
+    with tx() as con:
+        log(con, "user", "full_reset", "Full reset: original dataset, seeded bets, everything added in the app removed")
+    return report
+
+
 def log(con, actor, action, detail):
     con.execute("INSERT INTO activity (at, actor, action, detail) VALUES (?,?,?,?)", (now_str(), actor, action, detail))
