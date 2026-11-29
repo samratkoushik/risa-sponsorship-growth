@@ -1,5 +1,7 @@
 # Sponsorship Command Center
 
+[![Open the live app](https://img.shields.io/badge/Open_the_live_app-0055FF?style=for-the-badge)](https://risa-sponsorship-command-center.onrender.com) [![Chat with the AI analyst](https://img.shields.io/badge/Chat_with_the_AI_analyst-0B1324?style=for-the-badge)](https://risa-sponsorship-command-center.onrender.com/#chat)
+
 A working product for Challenge B (maximise sponsorship cash collected before the festival):
 
 - an **analytics dashboard** on the real sponsor dataset;
